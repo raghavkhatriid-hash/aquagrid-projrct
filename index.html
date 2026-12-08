@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project AquaGrid — Water Security &amp; Resource Management (Jabalpur)</title>
+  <meta
+    name="description"
+    content="Civic water security diagnostic portal, ward-wise availability dashboard, consumption calculator, and resolution tracker for Jabalpur."
+  />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <!-- Prototype & Data Safety Top Strip -->
+  <div class="safety-strip" role="region" aria-label="Prototype Data Notice">
+    <div class="container safety-strip-inner">
+      <span class="safety-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <path d="M12 8v4" />
+          <circle cx="12" cy="16" r="1" />
+        </svg>
+      </span>
+      <p id="sim-notice-text" data-i18n="simNoticeBanner">
+        Prototype Notice: Ward availability, tanker allocations, and response timelines are Simulated Prototype Data. Do not enter confidential personal IDs (e.g., Aadhaar, bank details, or passwords).
+      </p>
+    </div>
+  </div>
+
+  <!-- Formal Civic Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+            <rect x="2" y="2" width="28" height="28" rx="6" fill="#0F2942" />
+            <path
+              d="M16 7.5C16 7.5 10.5 14 10.5 18.2C10.5 21.3 12.96 23.8 16 23.8C19.04 23.8 21.5 21.3 21.5 18.2C21.5 14 16 7.5 16 7.5Z"
+              stroke="#38BDF8"
+              stroke-width="2"
+              fill="#0284C7"
+              fill-opacity="0.35"
+            />
+            <path d="M7 16H10M22 16H25M16 4V7" stroke="#0D9488" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title" data-i18n="brandTitle">Project AquaGrid</h1>
+            <span class="hackathon-pill" data-i18n="hackathonBadge">PromptWars × ZeroTheory Prototype</span>
+          </div>
+          <p class="brand-subtitle" data-i18n="brandSubtitle">Water Security &amp; Resource Management · Jabalpur</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <nav class="main-nav" aria-label="Primary Sections">
+          <button type="button" class="nav-btn active" data-tab="resolver" data-i18n="navResolver">Problem Resolver</button>
+          <button type="button" class="nav-btn" data-tab="wards" data-i18n="navWards">Ward Availability</button>
+          <button type="button" class="nav-btn" data-tab="calculator" data-i18n="navCalculator">Usage Calculator</button>
+          <button type="button" class="nav-btn" data-tab="tracker">
+            <span data-i18n="navTracker">Case Tracker</span>
+            <span class="nav-count" id="tracker-count-badge">3</span>
+          </button>
+        </nav>
+
+        <div class="lang-toggle" role="group" aria-label="Language Selector">
+          <button type="button" class="lang-btn active" id="lang-en-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" id="lang-hi-btn" data-lang="hi">हिंदी</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Overview Strip -->
+  <section class="hero-band">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="hero-eyebrow" data-i18n="heroEyebrow">Jabalpur Civic Water Resilience Portal</p>
+        <h2 class="hero-title" data-i18n="heroTitle">
+          Structured Diagnosis &amp; Immediate Action for Every Local Water Concern
+        </h2>
+        <p class="hero-desc" data-i18n="heroDesc">
+          Guided municipal triage, tailored household stabilization steps, and transparent resolution tracking—built for Jabalpur citizens during supply disruptions, pipeline repairs, and distribution imbalances.
+        </p>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="metric-card">
+          <span class="metric-label" data-i18n="statProtocolLabel">Resolution Guarantee</span>
+          <strong class="metric-value metric-accent" data-i18n="statProtocolValue">100% Action Protocol</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label" data-i18n="statContextLabel">Active Simulation Focus</span>
+          <strong class="metric-value" data-i18n="statContextValue">Ramnagara &amp; City Wards</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label" data-i18n="statPrivacyLabel">Data Safety Standard</span>
+          <strong class="metric-value" data-i18n="statPrivacyValue">Zero PII Collected</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="container main-workspace">
+    <!-- TAB 1: Interactive Local Water Problem Resolver -->
+    <section id="panel-resolver" class="tab-panel active" aria-labelledby="resolver-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="resolver-heading" class="section-title" data-i18n="resolverTitle">
+            Interactive Local Water Problem Resolver
+          </h2>
+          <p class="section-subtitle" data-i18n="resolverSubtitle">
+            Complete the 4-step diagnostic and add optional street/landmark context to receive a tailored Action Dossier and Reference ID.
+          </p>
+        </div>
+      </div>
+
+      <!-- One-click Quick-Fill Demo Scenarios -->
+      <div class="quickfill-bar">
+        <span class="quickfill-label" data-i18n="quickFillTitle">Quick-Fill Sample Citizen Scenarios (One-Click Demo)</span>
+        <div id="quickfill-buttons" class="quickfill-buttons"></div>
+      </div>
+
+      <div class="resolver-layout">
+        <!-- Diagnostic Stepper Card -->
+        <div class="card resolver-card" id="resolver-form-card">
+          <!-- Step Progress Indicator -->
+          <div class="stepper-header" role="tablist" aria-label="Diagnostic Steps">
+            <button type="button" class="step-pill active" data-step="1">
+              <span class="step-dot">1</span>
+              <span class="step-text" data-i18n="stepLabel1">1. Locality / Zone</span>
+            </button>
+            <button type="button" class="step-pill" data-step="2">
+              <span class="step-dot">2</span>
+              <span class="step-text" data-i18n="stepLabel2">2. Primary Issue</span>
+            </button>
+            <button type="button" class="step-pill" data-step="3">
+              <span class="step-dot">3</span>
+              <span class="step-text" data-i18n="stepLabel3">3. Duration &amp; Urgency</span>
+            </button>
+            <button type="button" class="step-pill" data-step="4">
+              <span class="step-dot">4</span>
+              <span class="step-text" data-i18n="stepLabel4">4. Immediate Need</span>
+            </button>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="resolver-progress-fill" style="width: 25%"></div>
+          </div>
+
+          <form id="resolver-form" novalidate>
+            <!-- Step 1: Locality / Zone -->
+            <div class="step-pane active" data-step-pane="1">
+              <h3 class="step-heading" id="step-heading-1">Select Jabalpur Locality / Supply Zone</h3>
+              <div class="option-grid" id="options-zone"></div>
+
+              <div class="field-block" id="custom-locality-block">
+                <label for="custom-locality-input" class="field-label">
+                  <span data-i18n="localityCustomLabel">Specify Jabalpur Ward / Street / Landmark</span>
+                  <span class="required-badge" id="locality-req-badge" hidden>Required</span>
+                </label>
+                <input
+                  type="text"
+                  id="custom-locality-input"
+                  class="text-input"
+                  maxlength="140"
+                  placeholder="e.g., Ward 14, Shakti Nagar Main Road near Water Tank"
+                  data-i18n-placeholder="localityCustomPlaceholder"
+                />
+              </div>
+            </div>
+
+            <!-- Step 2: Primary Water Issue -->
+            <div class="step-pane" data-step-pane="2">
+              <h3 class="step-heading" id="step-heading-2">Select Primary Water Issue</h3>
+              <div class="option-grid" id="options-issue"></div>
+            </div>
+
+            <!-- Step 3: Duration & Urgency -->
+            <div class="step-pane" data-step-pane="3">
+              <h3 class="step-heading" id="step-heading-3">Select Duration &amp; Urgency Level</h3>
+              <div class="option-grid" id="options-urgency"></div>
+            </div>
+
+            <!-- Step 4: Immediate Household Need + Rich Custom Text Details -->
+            <div class="step-pane" data-step-pane="4">
+              <h3 class="step-heading" id="step-heading-4">Select Immediate Household Need</h3>
+              <div class="option-grid" id="options-need"></div>
+            </div>
+
+            <!-- Dedicated Additional Details & Exact Landmark (visible across steps or highlighted on step 4) -->
+            <div class="details-box" id="details-container">
+              <label for="citizen-details-input" class="field-label">
+                <span data-i18n="detailsLabel">Describe Your Exact Situation, Landmark &amp; Timings</span>
+                <span class="field-hint" id="details-optional-hint" data-i18n="detailsOptionalTag">
+                  (Optional — Required if 'Other' selected)
+                </span>
+              </label>
+              <textarea
+                id="citizen-details-input"
+                class="textarea-input"
+                rows="3"
+                maxlength="500"
+                placeholder="Describe exact street, nearby landmark, supply timing observed, water color/pressure, or priority household needs (e.g., elderly care, clinic nearby). Do not include personal IDs."
+                data-i18n-placeholder="detailsPlaceholder"
+              ></textarea>
+              <div class="details-meta-row">
+                <span class="privacy-inline" data-i18n="privacyInline">Zero PII: Please avoid phone numbers, Aadhaar, bank details, or passwords.</span>
+                <span class="char-counter" id="details-char-count">0 / 500</span>
+              </div>
+            </div>
+
+            <!-- Validation Banner -->
+            <div class="form-alert" id="resolver-error" role="alert" hidden></div>
+
+            <!-- Step Navigation Controls -->
+            <div class="form-actions">
+              <button type="button" class="btn btn-ghost" id="btn-prev-step" disabled>
+                <span data-i18n="btnPrev">Previous Step</span>
+              </button>
+              <div class="form-actions-right">
+                <button type="button" class="btn btn-subtle" id="btn-reset-form">
+                  <span data-i18n="btnReset">Clear Form</span>
+                </button>
+                <button type="button" class="btn btn-primary" id="btn-next-step">
+                  <span data-i18n="btnNext">Next Step</span>
+                </button>
+                <button type="submit" class="btn btn-teal" id="btn-submit-dossier" hidden>
+                  <span data-i18n="btnSubmit">Generate 100% Action Dossier</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Live Selection Summary Sidebar (Desktop) -->
+        <aside class="card summary-sidebar" aria-label="Current Diagnostic Summary">
+          <h3 class="sidebar-title" id="sidebar-summary-title">Diagnostic Profile</h3>
+          <dl class="summary-list" id="live-diagnostic-summary"></dl>
+          <div class="sidebar-reassurance">
+            <div class="reassurance-badge">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+              </svg>
+              <span id="sidebar-assurance-title">100% Resolution Path</span>
+            </div>
+            <p class="reassurance-copy" id="sidebar-assurance-copy">
+              Completing this diagnostic issues an instant Reference ID, tailored household stabilization steps, and simulated municipal routing.
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Dynamically Rendered Resolution & Action Dossier -->
+      <div id="resolution-dossier" class="dossier-wrapper" hidden aria-live="polite"></div>
+    </section>
+
+    <!-- TAB 2: Ward-Wise Water Availability Overview -->
+    <section id="panel-wards" class="tab-panel" aria-labelledby="wards-heading" hidden>
+      <div class="section-header">
+        <div>
+          <h2 id="wards-heading" class="section-title" data-i18n="wardsTitle">
+            Ward-Wise Water Availability Overview
+          </h2>
+          <p class="section-subtitle" data-i18n="wardsSubtitle">
+            Simulated supply status, scheduled distribution windows, and storage advisories across Jabalpur municipal zones.
+          </p>
+        </div>
+        <span class="sim-chip" data-i18n="dossierSimTag">Simulated Prototype Data</span>
+      </div>
+
+      <!-- Simulated Alert Banner for Ramnagara Treatment Plant -->
+      <div class="alert-strip" role="status">
+        <span class="badge badge-maintenance" data-i18n="simAlertBadge">Simulated Alert</span>
+        <p id="ward-ramnagara-alert">
+          Ramnagara Treatment Plant feeder corridor undergoing post-repair pressure stabilization. Mobile Tanker Staging #T-04 active for tail-end lanes (Simulated Prototype Data).
+        </p>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-bar card">
+        <div class="filter-group">
+          <input
+            type="search"
+            id="ward-search-input"
+            class="text-input"
+            placeholder="Search ward or locality (e.g., Ramnagara, Garha)..."
+            data-i18n-placeholder="wardSearchPlaceholder"
+          />
+        </div>
+        <div class="filter-group">
+          <select id="ward-zone-filter" class="select-input" aria-label="Filter by Zone"></select>
+        </div>
+        <div class="filter-group">
+          <select id="ward-status-filter" class="select-input" aria-label="Filter by Status"></select>
+        </div>
+      </div>
+
+      <div id="wards-grid" class="wards-grid"></div>
+    </section>
+
+    <!-- TAB 3: Household Water Consumption & Conservation Calculator -->
+    <section id="panel-calculator" class="tab-panel" aria-labelledby="calc-heading" hidden>
+      <div class="section-header">
+        <div>
+          <h2 id="calc-heading" class="section-title" data-i18n="calcTitle">
+            Household Water Consumption &amp; Conservation Calculator
+          </h2>
+          <p class="section-subtitle" data-i18n="calcSubtitle">
+            Estimate daily household demand against the 135 LPCD urban benchmark and generate a practical conservation plan.
+          </p>
+        </div>
+      </div>
+
+      <div class="calc-layout">
+        <div class="card calc-inputs-card">
+          <div class="calc-field">
+            <div class="calc-label-row">
+              <label for="calc-members" class="field-label" data-i18n="calcMembersLabel">Household Members</label>
+              <span class="mono-pill" id="calc-members-val">4</span>
+            </div>
+            <input type="range" id="calc-members" min="1" max="12" value="4" class="range-input" />
+          </div>
+
+          <div class="calc-field">
+            <div class="calc-label-row">
+              <label for="calc-tank" class="field-label" data-i18n="calcTankLabel">Storage Tank Capacity (Liters)</label>
+              <span class="mono-pill" id="calc-tank-val">1000 L</span>
+            </div>
+            <input type="range" id="calc-tank" min="300" max="5000" step="100" value="1000" class="range-input" />
+          </div>
+
+          <div class="calc-field">
+            <label for="calc-wash" class="field-label" data-i18n="calcWashLabel">Laundry &amp; Cleaning Frequency</label>
+            <select id="calc-wash" class="select-input">
+              <option value="low">Alternate Days / Water-Saving Cycle</option>
+              <option value="standard" selected>Daily Standard Household Load</option>
+              <option value="high">Multiple Heavy Loads Daily</option>
+            </select>
+          </div>
+
+          <div class="calc-toggles">
+            <label class="checkbox-card">
+              <input type="checkbox" id="calc-garden" />
+              <span data-i18n="calcGardenLabel">Outdoor / Vehicle Washing</span>
+            </label>
+            <label class="checkbox-card">
+              <input type="checkbox" id="calc-leak" />
+              <span data-i18n="calcLeakLabel">Observed Dripping Taps / Overflow</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card calc-results-card" id="calc-results-container"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Submitted Cases & Resolution Tracker -->
+    <section id="panel-tracker" class="tab-panel" aria-labelledby="tracker-heading" hidden>
+      <div class="section-header">
+        <div>
+          <h2 id="tracker-heading" class="section-title" data-i18n="trackerTitle">
+            Submitted Cases &amp; Resolution Tracker
+          </h2>
+          <p class="section-subtitle" data-i18n="trackerSubtitle">
+            Local session log including pre-seeded synthetic Jabalpur civic cases and issues you submit during this session.
+          </p>
+        </div>
+        <button type="button" class="btn btn-subtle" id="btn-reset-cases" data-i18n="trackerResetBtn">
+          Reset Demo Cases
+        </button>
+      </div>
+
+      <div id="tracker-list" class="tracker-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p data-i18n="footerText">
+        Project AquaGrid · PromptWars × ZeroTheory Interschool AI Hackathon (Jabalpur) · Synthetic Prototype Data Only · Zero Confidential PII Collected
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/resolver.js"></script>
+  <script src="js/modules.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
